@@ -1,0 +1,195 @@
+/* Gestor de tareas — hoja de estilos única. Los valores están fijados en el spec de la
+   capa de frontend para que CA-12 se entienda de un vistazo en una pantalla proyectada. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #faf9f7;
+  color: #1c1b1a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+}
+
+.app-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.app-title {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+}
+
+.section-title {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+/* Formulario de creación — CA-01, CA-03, CA-14 */
+
+.task-form {
+  border: 1px solid #e0ddd8;
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.task-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.task-form-row label {
+  font-size: 0.875rem;
+  color: #4a4744;
+}
+
+.task-form input {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #e0ddd8;
+  border-radius: 4px;
+  background: #fff;
+  color: #1c1b1a;
+}
+
+.task-form button,
+.dependency-form button,
+.dependency-remove {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #1c1b1a;
+  border-radius: 4px;
+  background: #1c1b1a;
+  color: #faf9f7;
+  cursor: pointer;
+}
+
+.task-form button:disabled,
+.dependency-form button:disabled,
+.dependency-remove:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field-error {
+  margin: 0.25rem 0 0.75rem;
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
+
+.empty-state {
+  color: #6b6864;
+}
+
+/* Lista de tareas — CA-02, CA-11 */
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-row {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e0ddd8;
+  padding-left: 0.75rem;
+  border-left: 3px solid transparent;
+}
+
+.task-row-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.task-checkbox {
+  flex-shrink: 0;
+}
+
+.task-title {
+  font-size: 1rem;
+}
+
+.task-deadline {
+  font-size: 0.875rem;
+  color: #6b6864;
+}
+
+/* Pendiente y bloqueada — CA-12 */
+.task-row--blocked {
+  opacity: 0.6;
+  border-left: 3px solid #b45309;
+}
+
+.blocked-reason {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+  color: #8a5300;
+}
+
+/* Completada */
+.task-row--completed .task-title {
+  text-decoration: line-through;
+  color: #6b6864;
+}
+
+.row-error {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+  color: #b91c1c;
+}
+
+/* Dependencias — CA-04, CA-09, CA-15 */
+
+.dependency-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dependency-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  background: #efece7;
+  border-radius: 999px;
+  padding: 0.25rem 0.25rem 0.25rem 0.625rem;
+}
+
+.dependency-remove {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+}
+
+.dependency-form {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dependency-form select {
+  font: inherit;
+  padding: 0.4rem;
+  border: 1px solid #e0ddd8;
+  border-radius: 4px;
+  background: #fff;
+  color: #1c1b1a;
+}

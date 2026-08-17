@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Domain/Domain.csproj" />
+  </ItemGroup>
+
+  <!--
+    Entity Framework Core with the InMemory provider, pinned. The spec asks for exactly this
+    and for nothing to be persisted anywhere else; the version is fixed rather than floating
+    so that two runs of the same pipeline compile against the same thing.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.10" />
+  </ItemGroup>
+
+  <!--
+    OpenAPI is here so the application can be verified, not so it can be browsed. The runtime
+    gate (ADR-017) reads the document to learn which endpoints exist, because the spec
+    deliberately names none and the API agent chooses them. Without it the orchestrator would
+    have to either guess routes or dictate them, and both are worse.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.10" />
+  </ItemGroup>
+
+</Project>
